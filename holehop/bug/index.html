@@ -209,7 +209,7 @@ a { color: var(--green); text-underline-offset: 3px; }
 
     sending = true; btn.disabled = true; btn.textContent = L.sending;
     var payload = { type: $("type").value, description: text, version: P.v, code: P.code,
-      lang: P.lang || lg, tel: P.tel, android: P.android, monde: P.monde, trou: P.trou };
+      lang: P.lang || lg, tel: P.tel, android: P.android, monde: P.monde, trou: P.trou, jeu: "Hole Hop" };
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 12000);
     fetch(HOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); saveLast(Date.now()); done(); })
