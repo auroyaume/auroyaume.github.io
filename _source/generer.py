@@ -29,6 +29,7 @@ PAGES = [
     # modèle, chemin de la page (après le dossier de langue)
     ("modele_accueil.html", "/"),
     ("modele_holehop.html", "/holehop/"),
+    ("modele_delvebit.html", "/delvebit/"),
 ]
 
 GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
@@ -153,6 +154,7 @@ def main():
                 "video": f"/holehop/video/bande-annonce-{lang.lower()}.mp4",
                 "poster": f"/holehop/img/poster-{lang.lower()}.webp",
                 "conf_href": "/confidentialite/" if fr else "/confidentialite/#en",
+                "dv_conf_href": "/delvebit/confidentialite/" if fr else "/delvebit/confidentialite/#en",
                 "bug_lang": bug,
                 "redirect": REDIRECT if not dossier else "",
                 "lang_menu": menu_langues(code, chemin, textes["lang_label"][code] or "Langue"),
