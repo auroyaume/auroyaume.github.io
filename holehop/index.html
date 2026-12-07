@@ -42,7 +42,9 @@
 <style>
 /* Fiche Hole Hop : bannière, accroche + bouton store, captures, mondes, chiffres, contenu, aide */
 .hero { padding: 40px 0 24px; }
-.banner { border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,.4); aspect-ratio: 16 / 9; }
+.banner { border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,.4); aspect-ratio: 1024 / 500; }
+.title-row { display: flex; align-items: center; gap: 18px; }
+.gameicon { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--line); flex: none; }
 .banner img { width: 100%; height: 100%; object-fit: cover; }
 .intro { display: grid; gap: 18px; margin-top: 36px; }
 @media (min-width: 860px) { .intro { grid-template-columns: 1.4fr 1fr; align-items: end; gap: 40px; } }
@@ -152,12 +154,12 @@
 <main>
   <section class="hero">
     <div class="container">
-      <div class="banner"><img src="/holehop/img/banniere-en.webp" alt="Hole Hop, a game by Au Royaume: the islands of the Peaks, the Archipelago, the Meadow and the Jurassic" width="1600" height="900" fetchpriority="high"></div>
+      <div class="banner"><img src="/holehop/img/banniere-en.webp" alt="Hole Hop, a game by Au Royaume: the islands of the Peaks, the Archipelago, the Meadow and the Jurassic" width="1024" height="500" fetchpriority="high"></div>
 
       <div class="intro">
         <div style="display:grid;gap:14px">
           <span class="pill" style="justify-self:start">Available on Google Play</span>
-          <h1>Hole Hop <small>3D Mini Golf</small></h1>
+          <div class="title-row"><img class="gameicon" src="/holehop/img/icone.webp" alt="" width="84" height="84"><h1>Hole Hop <small>3D Mini Golf</small></h1></div>
           <p class="lead">A 3D mini golf game you play with your finger: aim, shoot, and watch the ball bounce, slide, climb or drop. Short rounds, courses that get trickier and trickier.</p>
         </div>
         <div class="store">
