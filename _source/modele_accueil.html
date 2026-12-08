@@ -118,12 +118,22 @@
           </div>
         </a>
 
-        <!-- Prochain jeu : dupliquer la carte ci-dessus (sans la classe « featured »),
-             ajouter ses textes dans textes.csv et son modèle de page (voir _source/LISEZMOI.md). -->
-        <div class="game card soon" aria-label="{{soon_aria}}">
-          <div class="q" aria-hidden="true">?</div>
-          <p>{{soon_text}}</p>
-        </div>
+        <a class="game card featured" href="{{p}}/delvebit/">
+          <div class="art"><img src="/delvebit/img/carte.webp" alt="{{dv_card_alt}}" width="669" height="410" style="image-rendering: pixelated"></div>
+          <div class="body">
+            <span class="eyebrow">{{dv_card_eyebrow}}</span>
+            <h3>Delvebit</h3>
+            <p>{{dv_short}}</p>
+            <div class="row">
+              <span class="pill">{{pill_live}}</span>
+              <span class="more">{{card_more}}</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Prochain jeu : dupliquer une carte ci-dessus,
+             ajouter ses textes dans textes.csv et son modèle de page (voir _source/LISEZMOI.md).
+             Carte « ? » (clés soon_aria / soon_text) retirée le 8/12 à la sortie de Delvebit. -->
       </div>
     </div>
   </section>

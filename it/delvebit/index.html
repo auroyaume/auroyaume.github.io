@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Avant la sortie publique : pas d'indexation (à retirer le jour de la sortie, avec le bouton Google Play et la carte de l'accueil) -->
-<meta name="robots" content="noindex">
 <title>Delvebit: Pixel Roguelike — Au Royaume</title>
 <meta name="description" content="Roguelike pixel: un pollice, tiro automatico, una scelta a piano, senza fine.">
 <meta name="theme-color" content="#141c2b">
@@ -116,16 +114,15 @@
 
       <div class="intro">
         <div style="display:grid;gap:14px">
-          <span class="pill" style="justify-self:start">Prossimamente su Google Play</span>
+          <span class="pill" style="justify-self:start">Disponibile su Google Play</span>
           <div class="title-row"><img class="gameicon" src="/delvebit/img/icone.webp" alt="" width="84" height="84"><h1>Delvebit <small>Pixel Roguelike</small></h1></div>
           <p class="lead">Delvebit è un gioco d'azione in pixel art: scendi, stanza dopo stanza, in una miniera senza fondo. Basta un solo pollice: scorri per muoverti, lo sollevi e il tuo eroe spara da solo al nemico più vicino. Partite brevi, un dungeon diverso a ogni discesa e sempre un buon motivo per ricominciare.</p>
         </div>
         <div class="store">
-          <!-- Bouton grisé jusqu'à la sortie publique : le jour J, passer en <a class="gp live" href="https://play.google.com/store/apps/details?id=..."> -->
-          <span class="gp" aria-disabled="true">
+          <a class="gp live" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit" aria-label="Disponibile su Google Play">
             <svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1.2 13.4 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#00d7fe"/><path d="m17.5 8.9-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.7 1.3-2.4 0-3.1l-4.6-2.5Z" fill="#ffce00"/><path d="M13.4 13 1 24.8c.5.4 1.2.5 1.9.1l14.6-7.8-4.1-4.1Z" fill="#ff3a44"/><path d="M13.4 13 17.5 8.9 2.9 1.1C2.2.7 1.5.8 1 1.2L13.4 13Z" fill="#00f076"/></svg>
-            <span>Prossimamente su<b>Google Play</b></span>
-          </span>
+            <span>Disponibile su<b>Google Play</b></span>
+          </a>
           <p class="note">Gratis · Android · francese, inglese, spagnolo, portoghese (Brasile), tedesco, italiano</p>
         </div>
       </div>
@@ -213,6 +210,14 @@ const shots = document.getElementById('shots');
 document.querySelectorAll('.shots-nav button').forEach(b => b.addEventListener('click', () => {
   shots.scrollBy({ left: Number(b.dataset.dir) * shots.clientWidth * 0.8, behavior: 'smooth' });
 }));
+
+// Bouton Google Play : sur Android, ouvrir directement l'appli Play Store (même astuce que Hole Hop)
+if (/Android/i.test(navigator.userAgent)) {
+  const gpUrl = 'https://play.google.com/store/apps/details?id=com.auroyaume.delvebit';
+  document.querySelectorAll('a.gp.live').forEach(a => {
+    a.href = 'intent://details?id=com.auroyaume.delvebit#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(gpUrl) + ';end';
+  });
+}
 </script>
 <script>
 document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
