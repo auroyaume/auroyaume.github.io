@@ -119,7 +119,7 @@
           <p class="lead">Delvebit é um jogo de ação em pixel art: você desce, sala após sala, por uma mina que não acaba nunca. Basta um polegar: deslize para se mover, levante o dedo e seu herói atira sozinho no inimigo mais próximo. Partidas curtas, uma masmorra diferente a cada descida e sempre um bom motivo para recomeçar.</p>
         </div>
         <div class="store">
-          <a class="gp live" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit" aria-label="Disponível no Google Play">
+          <a class="gp live" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=page_jeu" aria-label="Disponível no Google Play">
             <svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1.2 13.4 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#00d7fe"/><path d="m17.5 8.9-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.7 1.3-2.4 0-3.1l-4.6-2.5Z" fill="#ffce00"/><path d="M13.4 13 1 24.8c.5.4 1.2.5 1.9.1l14.6-7.8-4.1-4.1Z" fill="#ff3a44"/><path d="M13.4 13 17.5 8.9 2.9 1.1C2.2.7 1.5.8 1 1.2L13.4 13Z" fill="#00f076"/></svg>
             <span>Disponível no<b>Google Play</b></span>
           </a>
@@ -213,9 +213,9 @@ document.querySelectorAll('.shots-nav button').forEach(b => b.addEventListener('
 
 // Bouton Google Play : sur Android, ouvrir directement l'appli Play Store (même astuce que Hole Hop)
 if (/Android/i.test(navigator.userAgent)) {
-  const gpUrl = 'https://play.google.com/store/apps/details?id=com.auroyaume.delvebit';
+  const gpUrl = 'https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&utm_source=site&utm_campaign=page_jeu';
   document.querySelectorAll('a.gp.live').forEach(a => {
-    a.href = 'intent://details?id=com.auroyaume.delvebit#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(gpUrl) + ';end';
+    a.href = 'intent://details?id=com.auroyaume.delvebit&utm_source=site&utm_campaign=page_jeu#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(gpUrl) + ';end';
   });
 }
 </script>
