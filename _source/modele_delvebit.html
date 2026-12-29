@@ -44,7 +44,7 @@
 .gp.live { opacity: 1; cursor: pointer; }
 .gp.live:hover { color: #fff; border-color: #fff; }
 
-.banner img, .shots img, .gameicon { image-rendering: pixelated; }
+.banner img, .gameicon { image-rendering: pixelated; }
 .title-row { display: flex; align-items: center; gap: 18px; }
 .gameicon { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--line); flex: none; }
 /* Captures : défilement horizontal aimanté */
@@ -59,7 +59,7 @@
 .head-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* Contenu (grille de blocs) */
-.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .feats .card { padding: 24px; display: grid; gap: 8px; align-content: start; }
 .feats .ico { font-size: 26px; }
 .feats h3 { font-size: 21px; }
@@ -107,6 +107,7 @@
             <span>{{gp_small}}<b>Google Play</b></span>
           </a>
           <p class="note">{{dv_gp_note}}</p>
+          <a class="btn ghost" href="/delvebit/nouveautes/?lang={{bug_lang}}">{{dv_news_btn}} →</a>
         </div>
       </div>
     </div>
@@ -125,14 +126,14 @@
         </div>
       </div>
       <div class="shots" id="shots" tabindex="0" aria-label="{{shots_aria}}">
-        <figure><img src="/delvebit/img/capture-01.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-02.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-03.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-04.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-05.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-06.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-07.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-08.webp" alt="{{dv_cap_alt}}" width="540" height="960" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/01.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/02.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/03.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/04.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/05.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/06.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/07.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/{{bug_lang}}/08.webp" alt="{{dv_cap_alt}}" width="1080" height="1920" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -145,8 +146,10 @@
       </div>
       <div class="feats">
         <div class="card"><div class="ico" aria-hidden="true">🚪</div><h3>{{dv_s1_h}}</h3><p>{{dv_s1_p}}</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">📚</div><h3>{{dv_s8_h}}</h3><p>{{dv_s8_p}}</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🃏</div><h3>{{dv_s2_h}}</h3><p>{{dv_s2_p}}</p></div>
         <div class="card"><div class="ico" aria-hidden="true">👑</div><h3>{{dv_s3_h}}</h3><p>{{dv_s3_p}}</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">✨</div><h3>{{dv_s9_h}}</h3><p>{{dv_s9_p}}</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🏕️</div><h3>{{dv_s4_h}}</h3><p>{{dv_s4_p}}</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3>{{dv_s5_h}}</h3><p>{{dv_s5_p}}</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🌍</div><h3>{{dv_s6_h}}</h3><p>{{dv_s6_p}}</p></div>

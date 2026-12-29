@@ -51,7 +51,7 @@
 .gp.live { opacity: 1; cursor: pointer; }
 .gp.live:hover { color: #fff; border-color: #fff; }
 
-.banner img, .shots img, .gameicon { image-rendering: pixelated; }
+.banner img, .gameicon { image-rendering: pixelated; }
 .title-row { display: flex; align-items: center; gap: 18px; }
 .gameicon { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--line); flex: none; }
 /* Captures : défilement horizontal aimanté */
@@ -66,7 +66,7 @@
 .head-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* Contenu (grille de blocs) */
-.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .feats .card { padding: 24px; display: grid; gap: 8px; align-content: start; }
 .feats .ico { font-size: 26px; }
 .feats h3 { font-size: 21px; }
@@ -116,7 +116,7 @@
         <div style="display:grid;gap:14px">
           <span class="pill" style="justify-self:start">Disponible en Google Play</span>
           <div class="title-row"><img class="gameicon" src="/delvebit/img/icone.webp" alt="" width="84" height="84"><h1>Delvebit <small>Roguelike a una mano</small></h1></div>
-          <p class="lead">Delvebit es un juego de acción en pixel art: bajas, sala tras sala, por una mina que no se acaba nunca. Basta un solo pulgar: deslizas para moverte, lo levantas y tu héroe dispara solo al enemigo más cercano. Partidas cortas, una mazmorra distinta en cada descenso y siempre un buen motivo para volver a empezar.</p>
+          <p class="lead">Delvebit es un roguelike para jugar con una mano, en pixel art retro: un dungeon crawler en el que bajas, sala tras sala, por una mina que no se acaba nunca. Basta un solo pulgar: deslizas para moverte, lo levantas y tu héroe, un elfo arquero, dispara solo al enemigo más cercano. Partidas cortas, una mazmorra distinta en cada descenso y siempre un buen motivo para volver a empezar.</p>
         </div>
         <div class="store">
           <a class="gp live" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=page_jeu" aria-label="Disponible en Google Play">
@@ -124,6 +124,7 @@
             <span>Disponible en<b>Google Play</b></span>
           </a>
           <p class="note">Gratis · Android · francés, inglés, español, portugués (Brasil), alemán, italiano</p>
+          <a class="btn ghost" href="/delvebit/nouveautes/?lang=es">Novedades →</a>
         </div>
       </div>
     </div>
@@ -142,14 +143,14 @@
         </div>
       </div>
       <div class="shots" id="shots" tabindex="0" aria-label="Capturas del juego, desplazamiento horizontal">
-        <figure><img src="/delvebit/img/capture-01.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-02.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-03.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-04.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-05.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-06.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-07.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-08.webp" alt="Captura de pantalla de Delvebit" width="540" height="960" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/01.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/02.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/03.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/04.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/05.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/06.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/07.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/es/08.webp" alt="Captura de pantalla de Delvebit" width="1080" height="1920" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -161,15 +162,17 @@
         <h2>Un juego del estudio independiente Au Royaume. ¿Listo para bajar?</h2>
       </div>
       <div class="feats">
-        <div class="card"><div class="ico" aria-hidden="true">🚪</div><h3>Salas por despejar</h3><p>Cada piso es un pequeño laberinto de salas unidas por puertas: se cierran cuando entras y solo se abren de nuevo cuando has derrotado a los monstruos. Ratas, murciélagos, esqueletos, arañas, fantasmas... Las salas se eligen entre 50 modelos y se combinan al azar: no hay ningún recorrido que memorizar. Vigila el minimapa, encuentra la llave del cofre y ten cuidado con los fosos: una caída te cuesta un corazón.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🚪</div><h3>Salas por despejar</h3><p>Cada piso es un pequeño laberinto de salas unidas por puertas: se cierran cuando entras y solo se abren de nuevo cuando has derrotado a los monstruos. Ratas, murciélagos, esqueletos, arañas, fantasmas... Las salas se eligen entre 80 modelos y se combinan al azar: no hay ningún recorrido que memorizar. Vigila el minimapa, encuentra la llave del cofre y ten cuidado con los fosos: una caída te cuesta un corazón.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">📚</div><h3>La biblioteca bajo la mina</h3><p>A partir del piso 26, la mina da paso a una biblioteca. Sus estanterías detienen las flechas, salen pinchos del suelo y 8 monstruos más escapan de los libros, entre ellos una sacerdotisa que cura a los demás.</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🃏</div><h3>Una elección en cada piso</h3><p>Empiezas con un poder y, en cada escalera, eliges entre tres cartas: un poder nuevo o una mejora de tus estadísticas. Más de 40 poderes (flechas de fuego y de hielo, rayo, orbes, rebotes, un familiar, un fénix...) en cuatro rarezas, que se combinan distinto en cada partida. ¿No te convence? Cambia la elección a cambio de un anuncio opcional.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">👑</div><h3>Sin fin, con jefes</h3><p>No hay último piso: el objetivo es llegar lo más abajo posible, con 3 corazones para empezar. Por el camino te esperan dos jefes opcionales y muy difíciles, el Rey Slime y el Gólem de piedra, con una buena recompensa en juego.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🏕️</div><h3>La base</h3><p>Entre partida y partida, vuelve a la base. El oro que ganas, incluso cuando pierdes, se cambia por mejoras permanentes en el árbol de habilidades (ataque, velocidad, supervivencia). Un tablón ofrece 30 misiones en tres capítulos, y un pequeño diario cuenta la historia de una vieja llave. Una partida interrumpida se retoma donde la dejaste.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3>Una clasificación</h3><p>Conéctate a Google Play Juegos (opcional) y compara tu piso más profundo con el de otros jugadores en «Ranking».</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">👑</div><h3>Un descenso sin fin, con jefes</h3><p>No hay último piso: el objetivo es llegar lo más abajo posible, con 3 corazones para empezar. Un guardián cierra el paso en el piso 25: el Nigromante, y hay que vencerlo para seguir bajando. Los demás jefes son opcionales y muy difíciles, con una buena recompensa en juego: el Rey Slime y el Gólem de piedra en la mina, el Jinete y el Hombre lobo en la biblioteca.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Sorpresas por el camino</h3><p>Entrega un corazón en el altar y llévate un poder raro. Encuentra la fuente para curarte. Y cuidado con los monstruos élite, los que llevan corona: más duros, pero pagan mejor.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🏕️</div><h3>La base: progresión roguelite</h3><p>Entre partida y partida, vuelve a la base. El oro que ganas, incluso cuando pierdes, se cambia por mejoras permanentes en el árbol de habilidades (ataque, velocidad, supervivencia). Un tablón ofrece 30 misiones en tres capítulos, además de tres misiones al día. Un bestiario se va llenando con los monstruos que derrotas, y un pequeño diario cuenta la historia de una vieja llave. Una partida interrumpida se retoma donde la dejaste.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3>Guardado en línea y clasificación</h3><p>Conéctate a Google Play Juegos (opcional): tu progreso se guarda en línea y puedes comparar tu piso más profundo con el de otros jugadores en «Ranking».</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🌍</div><h3>Seis idiomas</h3><p>Delvebit está disponible en francés, inglés, español, portugués (Brasil), alemán e italiano.</p></div>
         <div class="card"><div class="ico" aria-hidden="true">💚</div><h3>Gratis</h3><p>Delvebit es gratis, con anuncios (algunos opcionales: revivir, duplicar el oro, cambiar una elección) y una compra dentro de la aplicación opcional: Quitar anuncios.</p></div>
       </div>
-      <p class="credit">Pixel art: packs Super Gameboy Quest de Toadzilla.</p>
+      <p class="credit">Pixel art: sobre todo packs de Toadzilla (Super Gameboy Quest), Zerie y Larchrow.</p>
     </div>
   </section>
 

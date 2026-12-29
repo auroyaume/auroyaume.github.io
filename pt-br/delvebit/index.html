@@ -51,7 +51,7 @@
 .gp.live { opacity: 1; cursor: pointer; }
 .gp.live:hover { color: #fff; border-color: #fff; }
 
-.banner img, .shots img, .gameicon { image-rendering: pixelated; }
+.banner img, .gameicon { image-rendering: pixelated; }
 .title-row { display: flex; align-items: center; gap: 18px; }
 .gameicon { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--line); flex: none; }
 /* Captures : défilement horizontal aimanté */
@@ -66,7 +66,7 @@
 .head-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* Contenu (grille de blocs) */
-.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .feats .card { padding: 24px; display: grid; gap: 8px; align-content: start; }
 .feats .ico { font-size: 26px; }
 .feats h3 { font-size: 21px; }
@@ -116,7 +116,7 @@
         <div style="display:grid;gap:14px">
           <span class="pill" style="justify-self:start">Disponível no Google Play</span>
           <div class="title-row"><img class="gameicon" src="/delvebit/img/icone.webp" alt="" width="84" height="84"><h1>Delvebit <small>Roguelike de uma mão</small></h1></div>
-          <p class="lead">Delvebit é um jogo de ação em pixel art: você desce, sala após sala, por uma mina que não acaba nunca. Basta um polegar: deslize para se mover, levante o dedo e seu herói atira sozinho no inimigo mais próximo. Partidas curtas, uma masmorra diferente a cada descida e sempre um bom motivo para recomeçar.</p>
+          <p class="lead">Delvebit é um roguelike para jogar com uma mão só, em pixel art retrô: um dungeon crawler em que você desce, sala após sala, por uma mina que não acaba nunca. Basta um polegar: deslize para se mover, levante o dedo e seu herói, um elfo arqueiro, atira sozinho no inimigo mais próximo. Partidas curtas, uma masmorra diferente a cada descida e sempre um bom motivo para recomeçar.</p>
         </div>
         <div class="store">
           <a class="gp live" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=page_jeu" aria-label="Disponível no Google Play">
@@ -124,6 +124,7 @@
             <span>Disponível no<b>Google Play</b></span>
           </a>
           <p class="note">Grátis · Android · francês, inglês, espanhol, português (Brasil), alemão, italiano</p>
+          <a class="btn ghost" href="/delvebit/nouveautes/?lang=pt_BR">Novidades →</a>
         </div>
       </div>
     </div>
@@ -142,14 +143,14 @@
         </div>
       </div>
       <div class="shots" id="shots" tabindex="0" aria-label="Capturas do jogo, rolagem horizontal">
-        <figure><img src="/delvebit/img/capture-01.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-02.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-03.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-04.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-05.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-06.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-07.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-08.webp" alt="Captura de tela do Delvebit" width="540" height="960" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/01.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/02.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/03.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/04.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/05.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/06.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/07.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/pt_BR/08.webp" alt="Captura de tela do Delvebit" width="1080" height="1920" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -161,15 +162,17 @@
         <h2>Um jogo do estúdio independente Au Royaume. Pronto para descer?</h2>
       </div>
       <div class="feats">
-        <div class="card"><div class="ico" aria-hidden="true">🚪</div><h3>Salas para limpar</h3><p>Cada andar é um pequeno labirinto de salas ligadas por portas: elas se fecham quando você entra e só reabrem depois que os monstros são derrotados. Ratos, morcegos, esqueletos, aranhas, fantasmas... As salas são sorteadas entre 50 modelos e montadas ao acaso: nenhum caminho para decorar. Fique de olho no minimapa, ache a chave do baú e cuidado com os buracos: uma queda custa um coração.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🚪</div><h3>Salas para limpar</h3><p>Cada andar é um pequeno labirinto de salas ligadas por portas: elas se fecham quando você entra e só reabrem depois que os monstros são derrotados. Ratos, morcegos, esqueletos, aranhas, fantasmas... As salas são sorteadas entre 80 modelos e montadas ao acaso: nenhum caminho para decorar. Fique de olho no minimapa, ache a chave do baú e cuidado com os buracos: uma queda custa um coração.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">📚</div><h3>A biblioteca sob a mina</h3><p>A partir do andar 26, a mina dá lugar a uma biblioteca. As estantes param as flechas, espinhos saem do chão e mais 8 monstros escapam dos livros, entre eles uma sacerdotisa que cura os outros.</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🃏</div><h3>Uma escolha a cada andar</h3><p>Você começa com um poder e, a cada escada, escolhe entre três cartas: um poder novo ou uma melhoria dos seus atributos. Mais de 40 poderes (flechas de fogo e de gelo, raio, orbes, ricochetes, um familiar, uma fênix...) em quatro raridades, combinados de um jeito diferente a cada partida. Não gostou? Troque a escolha em troca de um anúncio opcional.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">👑</div><h3>Sem fim, com chefes</h3><p>Não existe último andar: o objetivo é descer o mais fundo possível, com 3 corações para começar. No caminho, dois chefes opcionais e dificílimos esperam por você, o Rei Slime e o Golem de pedra, com uma bela recompensa em jogo.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🏕️</div><h3>A base</h3><p>Entre as partidas, volte à base. O ouro que você ganha, mesmo quando perde, vira melhorias permanentes na árvore de habilidades (ataque, velocidade, sobrevivência). Um quadro oferece 30 missões em três capítulos, e um pequeno diário conta a história de uma velha chave. Uma partida interrompida continua de onde você parou.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3>Um ranking</h3><p>Conecte-se ao Google Play Games (opcional) e compare seu andar mais profundo com o dos outros jogadores em «Ranking».</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">👑</div><h3>Uma descida sem fim, com chefes</h3><p>Não existe último andar: o objetivo é descer o mais fundo possível, com 3 corações para começar. Um guardião fecha a passagem no andar 25: o Necromante, e é preciso vencê-lo para continuar descendo. Os outros chefes são opcionais e dificílimos, com uma bela recompensa em jogo: o Rei Slime e o Golem de pedra na mina, o Lanceiro e o Lobisomem na biblioteca.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Surpresas pelo caminho</h3><p>Entregue um coração no altar e saia com um poder raro. Encontre a fonte para se curar. E cuidado com os monstros de elite, os que usam coroa: mais resistentes, mas pagam melhor.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🏕️</div><h3>A base: progressão roguelite</h3><p>Entre as partidas, volte à base. O ouro que você ganha, mesmo quando perde, vira melhorias permanentes na árvore de habilidades (ataque, velocidade, sobrevivência). Um quadro oferece 30 missões em três capítulos, além de três missões por dia. Um bestiário vai se enchendo com os monstros que você derrota, e um pequeno diário conta a história de uma velha chave. Uma partida interrompida continua de onde você parou.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3>Progresso on-line e ranking</h3><p>Conecte-se ao Google Play Games (opcional): seu progresso é salvo on-line e você pode comparar seu andar mais profundo com o dos outros jogadores em «Ranking».</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🌍</div><h3>Seis idiomas</h3><p>Delvebit está disponível em francês, inglês, espanhol, português (Brasil), alemão e italiano.</p></div>
         <div class="card"><div class="ico" aria-hidden="true">💚</div><h3>Grátis</h3><p>Delvebit é grátis, com anúncios (alguns opcionais: reviver, dobrar o ouro, trocar uma escolha) e uma compra no app opcional: Remover anúncios.</p></div>
       </div>
-      <p class="credit">Pixel art: pacotes Super Gameboy Quest, de Toadzilla.</p>
+      <p class="credit">Pixel art: principalmente pacotes de Toadzilla (Super Gameboy Quest), Zerie e Larchrow.</p>
     </div>
   </section>
 

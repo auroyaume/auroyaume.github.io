@@ -51,7 +51,7 @@
 .gp.live { opacity: 1; cursor: pointer; }
 .gp.live:hover { color: #fff; border-color: #fff; }
 
-.banner img, .shots img, .gameicon { image-rendering: pixelated; }
+.banner img, .gameicon { image-rendering: pixelated; }
 .title-row { display: flex; align-items: center; gap: 18px; }
 .gameicon { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--line); flex: none; }
 /* Captures : défilement horizontal aimanté */
@@ -66,7 +66,7 @@
 .head-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* Contenu (grille de blocs) */
-.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.feats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .feats .card { padding: 24px; display: grid; gap: 8px; align-content: start; }
 .feats .ico { font-size: 26px; }
 .feats h3 { font-size: 21px; }
@@ -116,7 +116,7 @@
         <div style="display:grid;gap:14px">
           <span class="pill" style="justify-self:start">Disponible sur Google Play</span>
           <div class="title-row"><img class="gameicon" src="/delvebit/img/icone.webp" alt="" width="84" height="84"><h1>Delvebit <small>Roguelike à une main</small></h1></div>
-          <p class="lead">Delvebit est un jeu d'action en pixel art : tu descends, salle après salle, dans une mine qui n'en finit pas. Un seul pouce suffit : tu glisses pour te déplacer, tu le lèves et ton héros tire tout seul sur l'ennemi le plus proche. Des parties courtes, un donjon différent à chaque descente, et toujours une bonne raison de repartir.</p>
+          <p class="lead">Delvebit est un roguelike à une main en pixel art rétro, un dungeon crawler où tu descends, salle après salle, dans une mine qui n'en finit pas. Un seul pouce suffit : tu glisses pour te déplacer, tu le lèves et ton héros, un elfe archer, tire tout seul sur l'ennemi le plus proche. Des parties courtes, un donjon différent à chaque descente, et toujours une bonne raison de repartir.</p>
         </div>
         <div class="store">
           <a class="gp live" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=page_jeu" aria-label="Disponible sur Google Play">
@@ -124,6 +124,7 @@
             <span>Disponible sur<b>Google Play</b></span>
           </a>
           <p class="note">Gratuit · Android · français, anglais, espagnol, portugais (Brésil), allemand, italien</p>
+          <a class="btn ghost" href="/delvebit/nouveautes/?lang=fr">Nouveautés →</a>
         </div>
       </div>
     </div>
@@ -142,14 +143,14 @@
         </div>
       </div>
       <div class="shots" id="shots" tabindex="0" aria-label="Captures d'écran du jeu, défilement horizontal">
-        <figure><img src="/delvebit/img/capture-01.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-02.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-03.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-04.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-05.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-06.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-07.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
-        <figure><img src="/delvebit/img/capture-08.webp" alt="Capture d'écran de Delvebit" width="540" height="960" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/01.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/02.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/03.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/04.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/05.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/06.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/07.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
+        <figure><img src="/delvebit/img/1.2.0/fr/08.webp" alt="Capture d'écran de Delvebit" width="1080" height="1920" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -158,18 +159,20 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Le jeu</span>
-        <h2>Un jeu du studio indépendant Au Royaume. Prêt à descendre ?</h2>
+        <h2>Un jeu du studio indépendant Au Royaume. Prêt à descendre ?</h2>
       </div>
       <div class="feats">
-        <div class="card"><div class="ico" aria-hidden="true">🚪</div><h3>Des salles à nettoyer</h3><p>Chaque étage est un petit labyrinthe de salles reliées par des portes : elles se ferment quand tu entres et ne se rouvrent qu'une fois les monstres vaincus. Rats, chauves-souris, squelettes, araignées, fantômes... Les salles sont tirées parmi 50 modèles et assemblées au hasard : aucun parcours à apprendre par cœur. Garde un œil sur la minicarte, trouve la clé du coffre, et méfie-toi des fosses : une chute te coûte un cœur.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🃏</div><h3>Un choix à chaque étage</h3><p>Tu démarres avec un pouvoir, puis, à chaque escalier, tu choisis parmi trois cartes : un nouveau pouvoir ou une amélioration de tes stats. Plus de 40 pouvoirs (flèches de feu et de glace, éclair, orbes, ricochets, familier, phénix...) en quatre raretés, qui se combinent à chaque partie. Pas convaincu ? Relance le choix contre une pub facultative.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">👑</div><h3>Sans fin, avec des boss</h3><p>Il n'y a pas de dernier étage : le but est d'aller le plus bas possible, avec 3 cœurs pour commencer. En chemin, deux boss facultatifs et très difficiles t'attendent, le Roi Slime et le Golem de pierre, avec une belle récompense à la clé.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🏕️</div><h3>Le camp</h3><p>Entre deux parties, retourne au camp. L'or gagné, même quand tu perds, s'échange contre des améliorations permanentes dans l'arbre de compétences (attaque, vitesse, survie). Un tableau propose 30 quêtes en trois chapitres, et un petit carnet raconte l'histoire d'une vieille clé. Une partie interrompue se reprend là où tu l'as laissée.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3>Un classement</h3><p>Connecte-toi à Google Play Jeux (facultatif) et compare ton étage le plus profond à celui des autres joueurs dans « Rangs ».</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🚪</div><h3>Des salles à nettoyer</h3><p>Chaque étage est un petit labyrinthe de salles reliées par des portes : elles se ferment quand tu entres et ne se rouvrent qu'une fois les monstres vaincus. Rats, chauves-souris, squelettes, araignées, fantômes... Les salles sont tirées parmi 80 modèles et assemblées au hasard : aucun parcours à apprendre par cœur. Garde un œil sur la minicarte, trouve la clé du coffre, et méfie-toi des fosses : une chute te coûte un cœur.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">📚</div><h3>La bibliothèque sous la mine</h3><p>À partir de l'étage 26, la mine laisse place à une bibliothèque. Ses étagères arrêtent les flèches, des pics sortent du sol, et 8 monstres de plus s'échappent des livres, dont une prêtresse qui soigne les autres.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🃏</div><h3>Un choix à chaque étage</h3><p>Tu démarres avec un pouvoir, puis, à chaque escalier, tu choisis parmi trois cartes : un nouveau pouvoir ou une amélioration de tes stats. Plus de 40 pouvoirs (flèches de feu et de glace, éclair, orbes, ricochets, familier, phénix...) en quatre raretés, qui se combinent à chaque partie. Pas convaincu ? Relance le choix contre une pub facultative.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">👑</div><h3>Une descente sans fin, avec des boss</h3><p>Il n'y a pas de dernier étage : le but est d'aller le plus bas possible, avec 3 cœurs pour commencer. Un gardien barre la route à l'étage 25 : le Nécromancien, qu'il faut battre pour aller plus bas. Les autres boss sont facultatifs et très difficiles, avec une belle récompense à la clé : le Roi Slime et le Golem de pierre dans la mine, le Cavalier et le Loup-garou dans la bibliothèque.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Des surprises en chemin</h3><p>Donne un cœur à l'autel et repars avec un pouvoir rare. Trouve la fontaine pour te soigner. Et méfie-toi des monstres élites, ceux qui portent une couronne : plus coriaces, mais ils paient mieux.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🏕️</div><h3>Le camp : la progression roguelite</h3><p>Entre deux parties, retourne au camp. L'or gagné, même quand tu perds, s'échange contre des améliorations permanentes dans l'arbre de compétences (attaque, vitesse, survie). Un tableau propose 30 quêtes en trois chapitres, plus trois quêtes par jour. Un bestiaire se remplit avec les monstres que tu bats, et un petit carnet raconte l'histoire d'une vieille clé. Une partie interrompue se reprend là où tu l'as laissée.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3>Sauvegarde en ligne et classement</h3><p>Connecte-toi à Google Play Jeux (facultatif) : ta progression est sauvegardée en ligne, et tu peux comparer ton étage le plus profond à celui des autres joueurs dans « Rangs ».</p></div>
         <div class="card"><div class="ico" aria-hidden="true">🌍</div><h3>Six langues</h3><p>Delvebit est disponible en français, anglais, espagnol, portugais (Brésil), allemand et italien.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">💚</div><h3>Gratuit</h3><p>Delvebit est gratuit, avec des publicités (certaines facultatives : revenir en jeu, doubler l'or, relancer un choix) et un achat intégré facultatif : Supprimer les pubs.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">💚</div><h3>Gratuit</h3><p>Delvebit est gratuit, avec des publicités (certaines facultatives : revenir en jeu, doubler l'or, relancer un choix) et un achat intégré facultatif : Supprimer les pubs.</p></div>
       </div>
-      <p class="credit">Pixel art : packs Super Gameboy Quest de Toadzilla.</p>
+      <p class="credit">Pixel art : surtout des packs de Toadzilla (Super Gameboy Quest), Zerie et Larchrow.</p>
     </div>
   </section>
 
