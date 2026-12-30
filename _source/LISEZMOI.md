@@ -52,7 +52,7 @@ Pour ajouter un réseau, ajoute une ligne (nom, lien, icône SVG) dans cette lis
 1. Crée `modele_<jeu>.html` sur le modèle de `modele_holehop.html`.
 2. Ajoute ses textes dans `textes.csv`.
 3. Ajoute la page dans la liste `PAGES` de `generer.py`.
-4. Mets sa carte sur l'accueil.
+4. Ajoute-le dans la vitrine de l'accueil (`#vitrine` dans `modele_accueil.html`) : un `button.ecran` (image 9:16), un onglet dans `.choix` et une `.fiche`, dans le même ordre. Le script s'adapte au nombre de jeux.
 
 ## Ce qui n'est pas généré
 

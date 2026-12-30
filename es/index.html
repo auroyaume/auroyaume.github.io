@@ -40,25 +40,34 @@
 .hero .lead { margin: 0 auto; text-align: center; }
 .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
 
-.games { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.game { overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit;
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-.game:hover { color: inherit; transform: translateY(-4px); border-color: rgba(246, 195, 67, .45); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-.game .art { aspect-ratio: 1200 / 735; background: var(--night-2); }
-.game .art img { width: 100%; height: 100%; object-fit: cover; }
-.game .body { padding: 22px 24px 26px; display: grid; gap: 10px; align-content: start; }
-.game h3 { font-size: 30px; }
-.game .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
-.game .more { font: 600 16px/1 var(--display); color: var(--gold); }
-.game.featured { grid-column: 1 / -1; }
-@media (min-width: 860px) {
-  .game.featured { grid-template-rows: none; grid-template-columns: 1.35fr 1fr; }
-  .game.featured .art { aspect-ratio: auto; min-height: 320px; }
-  .game.featured .body { align-content: center; padding: 32px 34px; }
-}
-.game.soon { grid-column: 1 / -1; border-style: dashed; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 22px 24px; color: var(--muted); }
-.game.soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
-.game.soon .q { font: 600 36px/1 var(--display); color: var(--gold); opacity: .7; }
+/* Jeux : le jeu choisi devant, les autres derrière. Prêt pour plus de deux jeux. */
+#jeux { overflow-x: clip; }
+.vitrine { display: grid; gap: 26px; align-items: center; } .vitrine > * { min-width: 0; }
+.scene { position: relative; height: 450px; display: grid; place-items: center; touch-action: pan-y; }
+.scene::before { content: ""; position: absolute; width: 420px; max-width: 92%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--halo, rgba(246,195,67,.22)), transparent); transition: opacity .4s; }
+.ecran { position: absolute; width: 244px; padding: 0; border: 1px solid rgba(255,255,255,.16); border-radius: 30px; overflow: hidden; background: var(--night-2); box-shadow: 0 30px 60px rgba(0,0,0,.45); cursor: pointer; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s, filter .4s; }
+.ecran img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; }
+.ecran[data-pos="0"] { transform: none; z-index: 3; cursor: default; }
+.ecran[data-pos="1"] { transform: translateX(62%) scale(.8) rotate(5deg); z-index: 2; filter: brightness(.5) saturate(.8); }
+.ecran[data-pos="-1"] { transform: translateX(-62%) scale(.8) rotate(-5deg); z-index: 2; filter: brightness(.5) saturate(.8); }
+.ecran[data-pos="x"] { transform: scale(.7); opacity: 0; pointer-events: none; }
+.ecran[data-pos="1"]:hover, .ecran[data-pos="-1"]:hover { filter: brightness(.75); }
+.choix { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.choix button { display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 7px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: 600 16px/1 var(--display); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.choix img { width: 34px; height: 34px; border-radius: 50%; }
+.choix button[aria-selected=true] { color: var(--fg); border-color: rgba(246,195,67,.6); background: rgba(246,195,67,.1); }
+.fiches { display: grid; } .fiche { display: grid; gap: 14px; justify-items: start; align-content: start; }
+.js .fiche { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .35s, transform .35s, visibility .35s; }
+.js .fiche.on { opacity: 1; visibility: visible; transform: none; }
+.fiche h3 { font-size: clamp(40px, 6vw, 58px); } .fiche p { max-width: 44ch; font-size: 18px; color: var(--muted); }
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; } .boutons .btn { min-height: 56px; display: inline-flex; align-items: center; }
+.gp { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 20px; border-radius: 14px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,.25); text-decoration: none; }
+.gp:hover { color: #fff; border-color: #fff; } .gp svg { width: 26px; height: 28px; }
+.gp span { display: grid; text-align: left; font: 500 11px/1.2 var(--body); letter-spacing: .04em; text-transform: uppercase; }
+.gp b { font: 600 20px/1.1 var(--display); text-transform: none; letter-spacing: 0; }
+@media (min-width: 860px) { .vitrine { grid-template-columns: 1.1fr 1fr; gap: 50px; } .scene { height: 540px; } .ecran { width: 278px; } .scene { left: -8%; } }
+@media (max-width: 859px) { .choix { justify-content: center; } .fiche { justify-items: center; text-align: center; } .boutons { flex-direction: column; width: 230px; } .boutons > * { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .ecran, .fiche { transition: none !important; } }
 
 .studio { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .studio .card { padding: 24px; display: grid; gap: 8px; align-content: start; }
@@ -121,33 +130,21 @@
         <h2>Lo que se prepara en Au Royaume</h2>
       </div>
 
-      <div class="games">
-        <a class="game card featured" href="/es/holehop/">
-          <div class="art"><img src="/holehop/img/carte.webp" alt="Hole Hop: las islas de la Pradera, las Cumbres y el Archipiélago" width="644" height="394"></div>
-          <div class="body">
-            <span class="eyebrow">Nuestro primer juego · Minigolf 3D</span>
-            <h3>Hole Hop</h3>
-            <p>Un minigolf 3D que se juega con el dedo: apunta, lanza, encuentra los pasajes secretos y desbloquea nuevos mundos, de las praderas a las islas piratas.</p>
-            <div class="row">
-              <span class="pill">Disponible en Google Play</span>
-              <span class="more">Ver el juego →</span>
-            </div>
+      <div class="vitrine" id="vitrine">
+        <div class="scene">
+          <button class="ecran" type="button" data-pos="0" data-halo="rgba(134,170,106,.30)" aria-label="Delvebit"><img src="/delvebit/img/1.2.0/es/01.webp" alt="" width="648" height="1152" draggable="false"></button>
+          <button class="ecran" type="button" data-pos="1" data-halo="rgba(255,150,60,.26)" aria-label="Hole Hop"><img src="/holehop/img/accueil/es.webp" alt="" width="648" height="1152" draggable="false"></button>
+        </div>
+        <div>
+          <div class="choix" role="tablist" aria-label="Lo que se prepara en Au Royaume">
+            <button type="button" role="tab" aria-selected="true" aria-controls="jeu-delvebit"><img src="/delvebit/img/icone.webp" alt="" width="34" height="34">Delvebit</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="jeu-holehop"><img src="/holehop/img/icone.webp" alt="" width="34" height="34">Hole Hop</button>
           </div>
-        </a>
-
-        <a class="game card featured" href="/es/delvebit/">
-          <div class="art"><img src="/delvebit/img/carte.webp" alt="Delvebit: el elfo arquero dispara a un murciélago y a un slime" width="469" height="288" style="image-rendering: pixelated"></div>
-          <div class="body">
-            <span class="eyebrow">Nuestro segundo juego · Roguelike pixel</span>
-            <h3>Delvebit</h3>
-            <p>Roguelike pixel: un pulgar, disparo automático, una elección por piso, sin fin.</p>
-            <div class="row">
-              <span class="pill">Disponible en Google Play</span>
-              <span class="more">Ver el juego →</span>
-            </div>
+          <div class="fiches">
+            <div class="fiche on" id="jeu-delvebit" role="tabpanel"><span class="eyebrow">Nuestro segundo juego · Roguelike pixel</span><h3>Delvebit</h3><p>Roguelike pixel: un pulgar, disparo automático, una elección por piso, sin fin.</p><div class="boutons"><a class="btn voir" href="/es/delvebit/">Ver el juego →</a><a class="gp" data-app="delvebit" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=accueil"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1.2 13.4 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#00d7fe"/><path d="m17.5 8.9-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.7 1.3-2.4 0-3.1l-4.6-2.5Z" fill="#ffce00"/><path d="M13.4 13 1 24.8c.5.4 1.2.5 1.9.1l14.6-7.8-4.1-4.1Z" fill="#ff3a44"/><path d="M13.4 13 17.5 8.9 2.9 1.1C2.2.7 1.5.8 1 1.2L13.4 13Z" fill="#00f076"/></svg><span>Disponible en<b>Google Play</b></span></a><a class="btn ghost" href="/delvebit/demo/?lang=es">▶ Juega a la demo</a></div></div>
+            <div class="fiche" id="jeu-holehop" role="tabpanel"><span class="eyebrow">Nuestro primer juego · Minigolf 3D</span><h3>Hole Hop</h3><p>Un minigolf 3D que se juega con el dedo: apunta, lanza, encuentra los pasajes secretos y desbloquea nuevos mundos, de las praderas a las islas piratas.</p><div class="boutons"><a class="btn voir" href="/es/holehop/">Ver el juego →</a><a class="gp" data-app="holehop" href="https://play.google.com/store/apps/details?id=com.auroyaume.holehop&amp;utm_source=site&amp;utm_campaign=accueil"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1.2 13.4 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#00d7fe"/><path d="m17.5 8.9-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.7 1.3-2.4 0-3.1l-4.6-2.5Z" fill="#ffce00"/><path d="M13.4 13 1 24.8c.5.4 1.2.5 1.9.1l14.6-7.8-4.1-4.1Z" fill="#ff3a44"/><path d="M13.4 13 17.5 8.9 2.9 1.1C2.2.7 1.5.8 1 1.2L13.4 13Z" fill="#00f076"/></svg><span>Disponible en<b>Google Play</b></span></a></div></div>
           </div>
-        </a>
-
+        </div>
         <!-- Prochain jeu : dupliquer une carte ci-dessus,
              ajouter ses textes dans textes.csv et son modèle de page (voir _source/LISEZMOI.md).
              Carte « ? » (clés soon_aria / soon_text) retirée le 8/12 à la sortie de Delvebit. -->
@@ -227,6 +224,34 @@ document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener(
 });});
 document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');
   if(d&&d.open&&!d.contains(e.target))d.open=false;});
+</script>
+<script>
+// Vitrine des jeux : toucher un écran, son nom, ou glisser du doigt
+(function () {
+  var v = document.getElementById('vitrine'), e = [].slice.call(v.querySelectorAll('.ecran')), c = [].slice.call(v.querySelectorAll('[role=tab]')), f = [].slice.call(v.querySelectorAll('.fiche')), n = e.length, i = 0, x0 = null, glisse = false;
+  v.classList.add('js');
+  function montrer(k) {
+    i = (k + n) % n;
+    e.forEach(function (b, m) { var d = (m - i + n) % n; b.dataset.pos = d === 0 ? '0' : d === 1 ? '1' : d === n - 1 ? '-1' : 'x'; });
+    c.forEach(function (b, m) { b.setAttribute('aria-selected', m === i); b.tabIndex = m === i ? 0 : -1; });
+    f.forEach(function (b, m) { b.classList.toggle('on', m === i); });
+    v.querySelector('.scene').style.setProperty('--halo', e[i].dataset.halo);
+  }
+  e.forEach(function (b, m) { b.addEventListener('click', function () { if (glisse) return; if (m === i) f[i].querySelector('.voir').click(); else montrer(m); }); });
+  c.forEach(function (b, m) {
+    b.addEventListener('click', function () { montrer(m); });
+    b.addEventListener('keydown', function (ev) { var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (d) { montrer(i + d); c[i].focus(); } });
+  });
+  var s = v.querySelector('.scene');
+  s.addEventListener('pointerdown', function (ev) { x0 = ev.clientX; glisse = false; });
+  s.addEventListener('pointerup', function (ev) { if (x0 !== null && Math.abs(ev.clientX - x0) > 40) { glisse = true; montrer(i + (ev.clientX < x0 ? 1 : -1)); setTimeout(function () { glisse = false; }, 50); } x0 = null; });
+  montrer(0);
+  // Sur Android, ouvrir directement l'appli Play Store (même astuce que les pages des jeux)
+  if (/Android/i.test(navigator.userAgent)) v.querySelectorAll('a.gp').forEach(function (a) {
+    var q = 'id=com.auroyaume.' + a.dataset.app + '&utm_source=site&utm_campaign=accueil';
+    a.href = 'intent://details?' + q + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?' + q) + ';end';
+  });
+})();
 </script>
 </body>
 </html>
