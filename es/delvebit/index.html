@@ -42,6 +42,8 @@
 .intro h1 small { display: block; font-size: .42em; color: var(--gold); margin-top: 6px; letter-spacing: .02em; }
 .store { display: grid; gap: 12px; justify-items: start; }
 @media (min-width: 860px) { .store { justify-items: end; text-align: right; } }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 860px) { .cta-row { justify-content: flex-end; } }
 .store .note { color: var(--muted); font-size: 14px; }
 .gp { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 14px; background: #000; color: #fff;
   border: 1px solid rgba(255,255,255,.25); text-decoration: none; opacity: .55; cursor: default; }
@@ -124,7 +126,10 @@
             <span>Disponible en<b>Google Play</b></span>
           </a>
           <p class="note">Gratis · Android · francés, inglés, español, portugués (Brasil), alemán, italiano</p>
-          <a class="btn ghost" href="/delvebit/nouveautes/?lang=es">Novedades →</a>
+          <!--demo--><div class="cta-row"><a class="btn ghost" href="/delvebit/demo/?lang=es">▶ Juega a la demo</a>
+          <a class="btn ghost" href="/delvebit/nouveautes/?lang=es">Novedades →</a></div>
+          <p class="note">La demo también en <a href="https://au-royaume.itch.io/delvebit" target="_blank" rel="noopener">itch.io</a></p>
+          <!--/demo-->
         </div>
       </div>
     </div>
