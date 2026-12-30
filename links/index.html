@@ -43,6 +43,12 @@ a.btn:hover, a.btn:focus-visible { transform: translateY(-2px); border-color: va
 .row2 .btn img { width: 36px; height: 36px; border-radius: 10px; }
 .row2 .btn b { font-size: 16px; }
 h2 { font: 600 15px/1 Fredoka, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 14px 4px 0; }
+.list { display:grid; gap: 14px; }
+.tabs { display:grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.tabs button { min-height: 46px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 17px/1 Fredoka, sans-serif; cursor: pointer; }
+.tabs button[aria-selected=true] { background: var(--gold); color: #2a1d00; }
+.tabs button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+[hidden] { display: none !important; }
 .socials { display:grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
 .soc { display:grid; justify-items:center; gap:6px; padding: 14px 8px; border-radius: 18px; background: var(--card); border:1px solid var(--line); color: var(--text); text-decoration:none; font-weight:700; font-size: 14px; }
 .soc svg { width: 30px; height: 30px; }
@@ -60,18 +66,26 @@ footer a { color: var(--muted); }
     <p>A small French video game studio. Our games are free on Google Play.</p>
   </header>
 
+  <div class="tabs" role="tablist" aria-label="Games and demos" hidden>
+    <button type="button" role="tab" id="t-games" aria-controls="games" aria-selected="true">Games</button>
+    <button type="button" role="tab" id="t-demos" aria-controls="demos" aria-selected="false" tabindex="-1">Demos</button>
+  </div>
+  <section class="list" id="games" role="tabpanel" aria-labelledby="t-games">
   <a class="btn lead gp" data-app="delvebit" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&utm_source=site&utm_campaign=links">
     <img src="/delvebit/img/icone.webp" alt="" width="52" height="52">
     <span><b>Delvebit</b><small>Roguelike · free on Google Play</small></span>
-  </a>
-  <a class="btn" href="/delvebit/demo/">
-    <img src="/delvebit/img/icone.webp" alt="" width="52" height="52">
-    <span><b>Play the Delvebit demo</b><small>In your browser · nothing to install</small></span>
   </a>
   <a class="btn gp" data-app="holehop" href="https://play.google.com/store/apps/details?id=com.auroyaume.holehop&utm_source=site&utm_campaign=links">
     <img src="/holehop/img/icone.webp" alt="" width="52" height="52" style="image-rendering:auto">
     <span><b>Hole Hop</b><small>3D mini golf · free on Google Play</small></span>
   </a>
+  </section>
+  <section class="list" id="demos" role="tabpanel" aria-labelledby="t-demos">
+  <a class="btn" href="/delvebit/demo/">
+    <img src="/delvebit/img/icone.webp" alt="" width="52" height="52">
+    <span><b>Delvebit demo</b><small>Play in your browser · nothing to install</small></span>
+  </a>
+  </section>
 
   <h2>Leave a review</h2>
   <div class="row2">
@@ -106,6 +120,27 @@ footer a { color: var(--muted); }
     // Sur Android (et dans les navigateurs de TikTok et Instagram), ouvrir directement l'appli Play Store
     a.href = android ? 'intent://details?' + q + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end' : web;
   });
+})();
+// Onglets Games / Demos. /links/#demos ouvre directement les démos. Sans JavaScript, les deux listes restent visibles.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var o = tabs[(i + 1) % tabs.length]; o.focus(); show(o.getAttribute('aria-controls'));
+    });
+  });
+  document.querySelector('.tabs').hidden = false;
+  show(/^#demos?$/.test(location.hash) ? 'demos' : 'games');
+  addEventListener('hashchange', function () { show(/^#demos?$/.test(location.hash) ? 'demos' : 'games'); scrollTo(0, 0); });
 })();
 </script>
 </body>
