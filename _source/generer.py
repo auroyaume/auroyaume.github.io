@@ -6,6 +6,7 @@ Voir _source/LISEZMOI.md.
 import csv
 import hashlib
 import html
+import json
 import os
 import re
 import sys
@@ -30,6 +31,7 @@ PAGES = [
     ("modele_accueil.html", "/"),
     ("modele_holehop.html", "/holehop/"),
     ("modele_delvebit.html", "/delvebit/"),
+    ("modele_demo.html", "/delvebit/demo/"),
 ]
 
 GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
@@ -42,10 +44,10 @@ REDIRECT = """<script>
 (function(){try{
   if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))return;
   var m={en:'',fr:'/fr',es:'/es',pt:'/pt-br',de:'/de',it:'/it'};
-  var s=localStorage.getItem('ar_lang');
+  var u=new URLSearchParams(location.search),q=(u.get('lang')||'').toLowerCase().slice(0,2),s=(q in m)?q:localStorage.getItem('ar_lang');u.delete('lang');u=u.toString();
   var l=s||((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().slice(0,2);
   if(!(l in m))l='en';
-  if(m[l])location.replace(m[l]+location.pathname+location.search+location.hash);
+  if(m[l])location.replace(m[l]+location.pathname+(u?'?'+u:'')+location.hash);
 }catch(e){}})();
 </script>
 """
@@ -129,6 +131,36 @@ def menu_langues(courante, chemin, label):
             f'        <ul>\n' + "\n".join(items) + "\n        </ul>\n      </details>")
 
 
+def donnees(quoi, v, lang):
+    """Données structurées (schema.org) : disent à Google que ce sont des jeux, et qui les fait. Que des faits, pas de note inventée."""
+    studio = {"@type": "Organization", "@id": SITE + "/#studio", "name": "Au Royaume", "url": SITE + "/"}
+    if quoi == "studio":
+        d = [dict(studio, logo=SITE + "/apple-touch-icon.png", email="contact@auroyaumestudio.com", sameAs=[u for _, u, _ in RESEAUX]),
+             {"@type": "WebSite", "name": "Au Royaume", "url": SITE + "/", "publisher": {"@id": SITE + "/#studio"}}]
+        d = {"@context": "https://schema.org", "@graph": d}
+    else:
+        nom, desc, genre, img = {"delvebit": ("Delvebit", "dv_desc", ["Roguelike", "Dungeon crawler"], "/assets/og-delvebit.jpg"),
+                                 "holehop": ("Hole Hop", "hh_desc", ["Mini golf", "Puzzle"], "/assets/og-holehop-en.jpg")}[quoi]
+        d = {"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": nom, "description": v[desc], "url": v["canonical"],
+             "image": SITE + img, "genre": genre, "gamePlatform": "Android", "operatingSystem": "Android", "applicationCategory": "GameApplication",
+             "inLanguage": [l[1] for l in LANGUES], "playMode": "SinglePlayer", "author": studio, "publisher": studio,
+             "installUrl": f"https://play.google.com/store/apps/details?id=com.auroyaume.{quoi}",
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+
+
+def plan_du_site():
+    """sitemap.xml et robots.txt. Seulement les pages que Google peut montrer (pas celles en noindex)."""
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for _, chemin in PAGES:
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l[1]}" href="{SITE}{url(l[2], chemin)}"/>' for l in LANGUES) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{chemin}"/>'
+        out += [f"<url><loc>{SITE}{url(l[2], chemin)}</loc>{alt}</url>" for l in LANGUES]
+    for chemin in ("/delvebit/nouveautes/", "/holehop/prochainement/"):
+        out.append(f"<url><loc>{SITE}{chemin}</loc></url>")
+    open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n</urlset>\n")
+    open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8", newline="\n").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+
 def main():
     textes = lire_textes()
     css_v = hashlib.md5(open(os.path.join(RACINE, "assets", "site.css"), "rb").read()).hexdigest()[:8]
@@ -141,6 +173,7 @@ def main():
                 if not v[k]:
                     manquants.append(f"{k} [{code}]")
                     v[k] = (row.get("en") or row.get("fr") or "").strip()  # repli sur l'anglais
+            brut = dict(v, canonical=SITE + url(dossier, chemin))
             v = {k: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;") for k, t in v.items()}
             fr = code == "fr"
             v.update({
@@ -160,6 +193,7 @@ def main():
                 "lang_menu": menu_langues(code, chemin, textes["lang_label"][code] or "Langue"),
                 "lang_script": LANG_SCRIPT,
                 "svg_defs": SVG_DEFS,
+                **{"ld_" + q: donnees(q, brut, lang) for q in ("studio", "delvebit", "holehop")},
                 "css_v": css_v,
                 "social_head": reseaux_icones("social social-head", v["social_on"], v["social_aria"]),
                 "social_foot": reseaux_icones("social", v["social_on"], v["social_aria"], indent="    "),
@@ -191,6 +225,7 @@ def main():
                     f'<script>location.replace("{chemin}"+location.search+location.hash)</script>\n'
                     f'</head><body><a href="{chemin}">Au Royaume</a></body></html>\n')
         print("redirection", os.path.relpath(dest, RACINE))
+    plan_du_site()
     if manquants:
         print("\nTextes manquants (remplacés par l anglais) :")
         for m in sorted(set(manquants)):

@@ -7,14 +7,14 @@
 (function(){try{
   if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))return;
   var m={en:'',fr:'/fr',es:'/es',pt:'/pt-br',de:'/de',it:'/it'};
-  var s=localStorage.getItem('ar_lang');
+  var u=new URLSearchParams(location.search),q=(u.get('lang')||'').toLowerCase().slice(0,2),s=(q in m)?q:localStorage.getItem('ar_lang');u.delete('lang');u=u.toString();
   var l=s||((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().slice(0,2);
   if(!(l in m))l='en';
-  if(m[l])location.replace(m[l]+location.pathname+location.search+location.hash);
+  if(m[l])location.replace(m[l]+location.pathname+(u?'?'+u:'')+location.hash);
 }catch(e){}})();
 </script>
-<title>Delvebit: One Thumb Roguelike — Au Royaume</title>
-<meta name="description" content="Pixel roguelike: one thumb, auto-fire, a choice every floor, endless descent.">
+<title>Delvebit: One-Handed Roguelike for Android — Au Royaume</title>
+<meta name="description" content="A one thumb roguelike and pixel dungeon crawler: auto-fire, a choice on every floor, an endless descent. Free on Google Play, with a demo in your browser.">
 <meta name="theme-color" content="#141c2b">
 <link rel="canonical" href="https://auroyaumestudio.com/delvebit/">
 <link rel="alternate" hreflang="en" href="https://auroyaumestudio.com/delvebit/">
@@ -92,6 +92,7 @@
 .help b { font: 600 19px/1.2 var(--display); }
 .help span { color: var(--muted); font-size: 15px; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Delvebit", "description": "A one thumb roguelike and pixel dungeon crawler: auto-fire, a choice on every floor, an endless descent. Free on Google Play, with a demo in your browser.", "url": "https://auroyaumestudio.com/delvebit/", "image": "https://auroyaumestudio.com/assets/og-delvebit.jpg", "genre": ["Roguelike", "Dungeon crawler"], "gamePlatform": "Android", "operatingSystem": "Android", "applicationCategory": "GameApplication", "inLanguage": ["en", "fr", "es", "pt-BR", "de", "it"], "playMode": "SinglePlayer", "author": {"@type": "Organization", "@id": "https://auroyaumestudio.com/#studio", "name": "Au Royaume", "url": "https://auroyaumestudio.com/"}, "publisher": {"@type": "Organization", "@id": "https://auroyaumestudio.com/#studio", "name": "Au Royaume", "url": "https://auroyaumestudio.com/"}, "installUrl": "https://play.google.com/store/apps/details?id=com.auroyaume.delvebit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="ar-ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs></svg>
@@ -136,7 +137,7 @@
             <span>Get it on<b>Google Play</b></span>
           </a>
           <p class="note">Free · Android · French, English, Spanish, Portuguese (Brazil), German, Italian</p>
-          <!--demo--><div class="cta-row"><a class="btn ghost" href="/delvebit/demo/?lang=en">▶ Play the demo</a>
+          <!--demo--><div class="cta-row"><a class="btn ghost" href="/delvebit/demo/">▶ Play the demo</a>
           <a class="btn ghost" href="/delvebit/nouveautes/?lang=en">What’s new →</a></div>
           <p class="note">Also on <a href="https://au-royaume.itch.io/delvebit" target="_blank" rel="noopener">itch.io</a> · <a href="https://pixelpicked.com/game/1scMDxYS9OK/delvebit" target="_blank" rel="noopener">PixelPicked</a></p>
           <!--/demo-->

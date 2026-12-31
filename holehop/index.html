@@ -7,14 +7,14 @@
 (function(){try{
   if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))return;
   var m={en:'',fr:'/fr',es:'/es',pt:'/pt-br',de:'/de',it:'/it'};
-  var s=localStorage.getItem('ar_lang');
+  var u=new URLSearchParams(location.search),q=(u.get('lang')||'').toLowerCase().slice(0,2),s=(q in m)?q:localStorage.getItem('ar_lang');u.delete('lang');u=u.toString();
   var l=s||((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().slice(0,2);
   if(!(l in m))l='en';
-  if(m[l])location.replace(m[l]+location.pathname+location.search+location.hash);
+  if(m[l])location.replace(m[l]+location.pathname+(u?'?'+u:'')+location.hash);
 }catch(e){}})();
 </script>
-<title>Hole Hop: 3D Mini Golf — Au Royaume</title>
-<meta name="description" content="Hole Hop is a 3D mini golf game you play with your finger: aim, shoot, find the secret passages and unlock new worlds. Available on Google Play.">
+<title>Hole Hop: 3D Mini Golf Puzzle for Android — Au Royaume</title>
+<meta name="description" content="Hole Hop is one-finger mini golf in 3D: aim, shoot, find the secret passages and unlock new worlds. Free on Google Play.">
 <meta name="theme-color" content="#141c2b">
 <link rel="canonical" href="https://auroyaumestudio.com/holehop/">
 <link rel="alternate" hreflang="en" href="https://auroyaumestudio.com/holehop/">
@@ -123,6 +123,7 @@
 .help b { font: 600 19px/1.2 var(--display); }
 .help span { color: var(--muted); font-size: 15px; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Hole Hop", "description": "Hole Hop is one-finger mini golf in 3D: aim, shoot, find the secret passages and unlock new worlds. Free on Google Play.", "url": "https://auroyaumestudio.com/holehop/", "image": "https://auroyaumestudio.com/assets/og-holehop-en.jpg", "genre": ["Mini golf", "Puzzle"], "gamePlatform": "Android", "operatingSystem": "Android", "applicationCategory": "GameApplication", "inLanguage": ["en", "fr", "es", "pt-BR", "de", "it"], "playMode": "SinglePlayer", "author": {"@type": "Organization", "@id": "https://auroyaumestudio.com/#studio", "name": "Au Royaume", "url": "https://auroyaumestudio.com/"}, "publisher": {"@type": "Organization", "@id": "https://auroyaumestudio.com/#studio", "name": "Au Royaume", "url": "https://auroyaumestudio.com/"}, "installUrl": "https://play.google.com/store/apps/details?id=com.auroyaume.holehop", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="ar-ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs></svg>

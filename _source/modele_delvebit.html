@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{{redirect}}<title>Delvebit: {{dv_subtitle}} — Au Royaume</title>
-<meta name="description" content="{{dv_short}}">
+{{redirect}}<title>{{dv_page_title}}</title>
+<meta name="description" content="{{dv_desc}}">
 <meta name="theme-color" content="#141c2b">
 <link rel="canonical" href="{{canonical}}">
 {{hreflang}}<meta property="og:type" content="website">
@@ -75,7 +75,7 @@
 .help b { font: 600 19px/1.2 var(--display); }
 .help span { color: var(--muted); font-size: 15px; }
 </style>
-</head>
+{{ld_delvebit}}</head>
 <body>
 {{svg_defs}}
 
@@ -109,7 +109,7 @@
             <span>{{gp_small}}<b>Google Play</b></span>
           </a>
           <p class="note">{{dv_gp_note}}</p>
-          <!--demo--><div class="cta-row"><a class="btn ghost" href="/delvebit/demo/?lang={{bug_lang}}">▶ {{dv_demo_btn}}</a>
+          <!--demo--><div class="cta-row"><a class="btn ghost" href="{{p}}/delvebit/demo/">▶ {{dv_demo_btn}}</a>
           <a class="btn ghost" href="/delvebit/nouveautes/?lang={{bug_lang}}">{{dv_news_btn}} →</a></div>
           <p class="note">{{dv_ailleurs}} <a href="https://au-royaume.itch.io/delvebit" target="_blank" rel="noopener">itch.io</a> · <a href="https://pixelpicked.com/game/1scMDxYS9OK/delvebit" target="_blank" rel="noopener">PixelPicked</a></p>
           <!--/demo-->

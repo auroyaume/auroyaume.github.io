@@ -3,49 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Play the Delvebit demo in your browser</title>
-<meta name="description" content="Delvebit in your browser: nothing to install, no account.">
+<script>
+(function(){try{
+  if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))return;
+  var m={en:'',fr:'/fr',es:'/es',pt:'/pt-br',de:'/de',it:'/it'};
+  var u=new URLSearchParams(location.search),q=(u.get('lang')||'').toLowerCase().slice(0,2),s=(q in m)?q:localStorage.getItem('ar_lang');u.delete('lang');u=u.toString();
+  var l=s||((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().slice(0,2);
+  if(!(l in m))l='en';
+  if(m[l])location.replace(m[l]+location.pathname+(u?'?'+u:'')+location.hash);
+}catch(e){}})();
+</script>
+<title>Delvebit: Free Roguelike, Browser Demo — Au Royaume</title>
+<meta name="description" content="Try the Delvebit browser demo: a free roguelike you play with one hand. Nothing to install, no account. On your phone or your computer.">
 <meta name="theme-color" content="#141c2b">
 <link rel="canonical" href="https://auroyaumestudio.com/delvebit/demo/">
-<link rel="alternate" hreflang="fr" href="https://auroyaumestudio.com/delvebit/demo/?lang=fr">
-<link rel="alternate" hreflang="en" href="https://auroyaumestudio.com/delvebit/demo/?lang=en">
-<link rel="alternate" hreflang="es" href="https://auroyaumestudio.com/delvebit/demo/?lang=es">
-<link rel="alternate" hreflang="pt-BR" href="https://auroyaumestudio.com/delvebit/demo/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://auroyaumestudio.com/delvebit/demo/?lang=de">
-<link rel="alternate" hreflang="it" href="https://auroyaumestudio.com/delvebit/demo/?lang=it">
+<link rel="alternate" hreflang="en" href="https://auroyaumestudio.com/delvebit/demo/">
+<link rel="alternate" hreflang="fr" href="https://auroyaumestudio.com/fr/delvebit/demo/">
+<link rel="alternate" hreflang="es" href="https://auroyaumestudio.com/es/delvebit/demo/">
+<link rel="alternate" hreflang="pt-BR" href="https://auroyaumestudio.com/pt-br/delvebit/demo/">
+<link rel="alternate" hreflang="de" href="https://auroyaumestudio.com/de/delvebit/demo/">
+<link rel="alternate" hreflang="it" href="https://auroyaumestudio.com/it/delvebit/demo/">
 <link rel="alternate" hreflang="x-default" href="https://auroyaumestudio.com/delvebit/demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Au Royaume">
-<meta property="og:title" content="Play the Delvebit demo in your browser">
-<meta property="og:description" content="Delvebit in your browser: nothing to install, no account.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Delvebit: Free Roguelike, Browser Demo — Au Royaume">
+<meta property="og:description" content="Try the Delvebit browser demo: a free roguelike you play with one hand. Nothing to install, no account. On your phone or your computer.">
 <meta property="og:url" content="https://auroyaumestudio.com/delvebit/demo/">
 <meta property="og:image" content="https://auroyaumestudio.com/assets/og-delvebit.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>
-// Langue : ?lang=xx (comme la page de bug), sinon celle choisie sur le site, sinon celle du téléphone, sinon anglais
-(function () {
-  var ok = ["fr", "en", "es", "pt", "de", "it"], q = "";
-  try { q = new URLSearchParams(location.search).get("lang") || localStorage.getItem("ar_lang") || ""; } catch (e) {}
-  var l = (q || navigator.language || "en").toLowerCase().slice(0, 2);
-  if (ok.indexOf(l) < 0) l = "en";
-  window.LG = l;
-  document.documentElement.lang = l === "pt" ? "pt-BR" : l;
-})();
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=b0cdd543">
 <style>
-/* Polices du site, hébergées ici (licence OFL) : rien ne part chez Google */
-@font-face { font-family: Fredoka; font-weight: 500; font-display: swap; src: url(/delvebit/nouveautes/polices/fredoka-latin-500-normal.woff2) format("woff2"); }
-@font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(/delvebit/nouveautes/polices/fredoka-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "Nunito Sans"; font-weight: 400; font-display: swap; src: url(/delvebit/nouveautes/polices/nunito-sans-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Nunito Sans"; font-weight: 700; font-display: swap; src: url(/delvebit/nouveautes/polices/nunito-sans-latin-700-normal.woff2) format("woff2"); }
-/* Une seule langue visible */
-html:lang(fr) body span[lang]:not([lang="fr"]), html:lang(en) body span[lang]:not([lang="en"]), html:lang(es) body span[lang]:not([lang="es"]),
-html:lang(pt) body span[lang]:not([lang="pt-BR"]), html:lang(de) body span[lang]:not([lang="de"]), html:lang(it) body span[lang]:not([lang="it"]) { display: none; }
-html { scroll-padding-top: 84px; }
-
 .tete { padding: 44px 0 22px; }
 .tete .container { display: grid; gap: 24px; }
 @media (min-width: 860px) { .tete .container { grid-template-columns: 1fr auto; align-items: center; } }
@@ -76,13 +70,20 @@ html { scroll-padding-top: 84px; }
 
 <header class="topbar">
   <div class="container">
-    <a class="logo" data-site="/" href="/"><img src="/assets/blason.svg" alt="" width="30" height="35">Au Royaume</a>
+    <a class="logo" href="/"><img src="/assets/blason.svg" alt="" width="30" height="35">Au Royaume</a>
     <div class="topbar-right">
-      <nav class="nav" aria-label="Au Royaume"><a data-site="/delvebit/" href="/delvebit/"><span lang="fr">Le jeu</span><span lang="en">The game</span><span lang="es">El juego</span><span lang="pt-BR">O jogo</span><span lang="de">Das Spiel</span><span lang="it">Il gioco</span></a></nav>
+      <nav class="nav" aria-label="Main navigation"><a href="/delvebit/">Delvebit</a></nav>
       <div class="social social-head" role="list" aria-label="Social media"><a href="https://www.tiktok.com/@auroyaume_studio" target="_blank" rel="noopener me" aria-label="Au Royaume on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3a7 7 0 0 1-4-1.3v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3h3Z" fill="#25F4EE" transform="translate(-.8 -.6)"/><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3a7 7 0 0 1-4-1.3v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3h3Z" fill="#FE2C55" transform="translate(.8 .6)"/><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3a7 7 0 0 1-4-1.3v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3h3Z" fill="#fff"/></svg></a><a href="https://www.instagram.com/auroyaume_studio/" target="_blank" rel="noopener me" aria-label="Au Royaume on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ar-ig)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r=".95" fill="#fff"/></svg></a><a href="https://www.youtube.com/@auroyaume_studio" target="_blank" rel="noopener me" aria-label="Au Royaume on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.7 4.7 12 4.7 12 4.7s-6.7 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8Z" fill="#FF0000"/><path d="M9.8 15.3V8.7l5.7 3.3Z" fill="#fff"/></svg></a></div>
       <details class="lang-menu">
-        <summary aria-label="Language" data-aria-fr="Langue" data-aria-en="Language" data-aria-es="Idioma" data-aria-pt="Idioma" data-aria-de="Sprache" data-aria-it="Lingua"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><b id="code" style="font-weight:600">EN</b></summary>
-        <ul><li><a href="?lang=fr" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="?lang=es" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="?lang=pt" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português (Brasil)</a></li><li><a href="?lang=de" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="?lang=it" hreflang="it" lang="it" data-lang="it">Italiano</a></li></ul>
+        <summary aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span>EN</span></summary>
+        <ul>
+          <li><a href="/delvebit/demo/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li>
+          <li><a href="/fr/delvebit/demo/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+          <li><a href="/es/delvebit/demo/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+          <li><a href="/pt-br/delvebit/demo/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português (Brasil)</a></li>
+          <li><a href="/de/delvebit/demo/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="/it/delvebit/demo/" hreflang="it" lang="it" data-lang="it">Italiano</a></li>
+        </ul>
       </details>
     </div>
   </div>
@@ -91,18 +92,18 @@ html { scroll-padding-top: 84px; }
 <main>
   <section class="tete"><div class="container">
     <div>
-      <div class="title-row"><img class="gameicon" src="/delvebit/img/icone.webp" alt="" width="84" height="84"><h1><small>Delvebit</small><span lang="fr">Joue à la démo</span><span lang="en">Play the demo</span><span lang="es">Juega a la demo</span><span lang="pt-BR">Jogue a demo</span><span lang="de">Demo spielen</span><span lang="it">Gioca alla demo</span></h1></div>
-      <p class="lead"><span lang="fr">Delvebit dans ton navigateur : rien à installer, pas de compte.</span><span lang="en">Delvebit in your browser: nothing to install, no account.</span><span lang="es">Delvebit en tu navegador: nada que instalar, sin cuenta.</span><span lang="pt-BR">Delvebit no seu navegador: nada para instalar, sem conta.</span><span lang="de">Delvebit in deinem Browser: nichts zu installieren, kein Konto.</span><span lang="it">Delvebit nel tuo browser: niente da installare, nessun account.</span></p>
+      <div class="title-row"><img class="gameicon" src="/delvebit/img/icone.webp" alt="" width="84" height="84"><h1><small>Delvebit</small>Play the demo</h1></div>
+      <p class="lead">A pixel dungeon crawler you play with one hand, in your browser: nothing to install, no account.</p>
     </div>
-    <a class="gp" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=demo_page"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1.2 13.4 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#00d7fe"/><path d="m17.5 8.9-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.7 1.3-2.4 0-3.1l-4.6-2.5Z" fill="#ffce00"/><path d="M13.4 13 1 24.8c.5.4 1.2.5 1.9.1l14.6-7.8-4.1-4.1Z" fill="#ff3a44"/><path d="M13.4 13 17.5 8.9 2.9 1.1C2.2.7 1.5.8 1 1.2L13.4 13Z" fill="#00f076"/></svg><span><i style="font-style:normal"><span lang="fr">Disponible sur</span><span lang="en">Get it on</span><span lang="es">Disponible en</span><span lang="pt-BR">Disponível no</span><span lang="de">Jetzt bei</span><span lang="it">Disponibile su</span></i><b>Google Play</b></span></a>
+    <a class="gp" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=demo_page"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1.2 13.4 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#00d7fe"/><path d="m17.5 8.9-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.7 1.3-2.4 0-3.1l-4.6-2.5Z" fill="#ffce00"/><path d="M13.4 13 1 24.8c.5.4 1.2.5 1.9.1l14.6-7.8-4.1-4.1Z" fill="#ff3a44"/><path d="M13.4 13 17.5 8.9 2.9 1.1C2.2.7 1.5.8 1 1.2L13.4 13Z" fill="#00f076"/></svg><span><i style="font-style:normal">Get it on</i><b>Google Play</b></span></a>
   </div></section>
 
   <section class="jeu"><div class="container">
     <div class="ecran" id="ecran"><img class="fond" src="/delvebit/img/capture-05.webp" alt="" width="540" height="960">
-      <div class="voile"><a class="lancer" href="https://au-royaume.itch.io/delvebit" target="_blank" rel="noopener"><span lang="fr">Lancer la démo</span><span lang="en">Start the demo</span><span lang="es">Empezar la demo</span><span lang="pt-BR">Iniciar a demo</span><span lang="de">Demo starten</span><span lang="it">Avvia la demo</span></a><small><span lang="fr">Dans ton navigateur, sur itch.io</span><span lang="en">In your browser, on itch.io</span><span lang="es">En tu navegador, en itch.io</span><span lang="pt-BR">No seu navegador, no itch.io</span><span lang="de">In deinem Browser, auf itch.io</span><span lang="it">Nel tuo browser, su itch.io</span></small></div></div>
+      <div class="voile"><a class="lancer" href="https://au-royaume.itch.io/delvebit" target="_blank" rel="noopener">Start the demo</a><small>In your browser, on itch.io</small></div></div>
   </div></section>
 
-  <div class="infos"><div class="container"><section class="card"><h2><span lang="fr">Dans la démo</span><span lang="en">In the demo</span><span lang="es">En la demo</span><span lang="pt-BR">Na demo</span><span lang="de">In der Demo</span><span lang="it">Nella demo</span></h2><ul><li><span lang="fr">Le tuto, puis la mine jusqu’à l’étage 10.</span><span lang="en">The tutorial, then the mine down to floor 10.</span><span lang="es">El tutorial y luego la mina hasta el piso 10.</span><span lang="pt-BR">O tutorial e depois a mina até o andar 10.</span><span lang="de">Das Tutorial, dann die Mine bis Ebene 10.</span><span lang="it">Il tutorial, poi la miniera fino al piano 10.</span></li><li><span lang="fr">Le Roi Slime à la fin, impossible de l’éviter.</span><span lang="en">The Slime King at the end, and there’s no way around him.</span><span lang="es">El Rey Slime al final, imposible de esquivar.</span><span lang="pt-BR">O Rei Slime no final, e não dá para evitá-lo.</span><span lang="de">Am Ende der Slimekönig, an ihm führt kein Weg vorbei.</span><span lang="it">Il Re Slime alla fine, impossibile evitarlo.</span></li></ul></section><section class="card"><h2><span lang="fr">Pour jouer</span><span lang="en">How to play</span><span lang="es">Cómo se juega</span><span lang="pt-BR">Como jogar</span><span lang="de">So wird gespielt</span><span lang="it">Come si gioca</span></h2><ul><li><span lang="fr">Sur téléphone : un seul pouce.</span><span lang="en">On a phone: one thumb.</span><span lang="es">En el móvil: un solo pulgar.</span><span lang="pt-BR">No celular: um polegar só.</span><span lang="de">Am Handy: ein Daumen genügt.</span><span lang="it">Sul telefono: un solo pollice.</span></li><li><span lang="fr">Sur ordinateur : les flèches, ZQSD ou la souris.</span><span lang="en">On a computer: arrow keys, WASD or the mouse.</span><span lang="es">En el ordenador: flechas, WASD o ratón.</span><span lang="pt-BR">No computador: setas, WASD ou mouse.</span><span lang="de">Am Computer: Pfeiltasten, WASD oder Maus.</span><span lang="it">Sul computer: frecce, WASD o mouse.</span></li><li><span lang="fr">Dès que tu t’arrêtes, ton héros tire tout seul.</span><span lang="en">Stop moving and your hero fires on his own.</span><span lang="es">Cuando te paras, tu héroe dispara solo.</span><span lang="pt-BR">Quando você para, seu herói atira sozinho.</span><span lang="de">Sobald du stehen bleibst, schießt dein Held von allein.</span><span lang="it">Appena ti fermi, il tuo eroe spara da solo.</span></li><li><span lang="fr">La démo démarre en anglais : la langue se change dans les réglages.</span><span lang="en">Six languages, in the settings.</span><span lang="es">La demo empieza en inglés: el idioma se cambia en los ajustes.</span><span lang="pt-BR">A demo começa em inglês: o idioma muda nas configurações.</span><span lang="de">Die Demo startet auf Englisch: Die Sprache änderst du in den Einstellungen.</span><span lang="it">La demo parte in inglese: la lingua si cambia nelle impostazioni.</span></li></ul></section><section class="card"><h2><span lang="fr">Dans le jeu complet</span><span lang="en">In the full game</span><span lang="es">En el juego completo</span><span lang="pt-BR">No jogo completo</span><span lang="de">Im vollständigen Spiel</span><span lang="it">Nel gioco completo</span></h2><ul><li><span lang="fr">La mine ne s’arrête jamais, et il y a une bibliothèque en dessous.</span><span lang="en">The mine never stops, and there’s a library under it.</span><span lang="es">La mina no se acaba nunca, y debajo hay una biblioteca.</span><span lang="pt-BR">A mina não acaba nunca, e embaixo dela há uma biblioteca.</span><span lang="de">Die Mine endet nie, und darunter liegt eine Bibliothek.</span><span lang="it">La miniera non finisce mai, e sotto c’è una biblioteca.</span></li><li><span lang="fr">Un camp, un arbre de compétences, des quêtes du jour et un bestiaire.</span><span lang="en">A camp, a skill tree, daily quests and a bestiary.</span><span lang="es">Una base, un árbol de habilidades, misiones diarias y un bestiario.</span><span lang="pt-BR">Uma base, uma árvore de habilidades, missões diárias e um bestiário.</span><span lang="de">Ein Lager, ein Fähigkeitenbaum, tägliche Quests und ein Bestiarium.</span><span lang="it">Un campo, un albero delle abilità, missioni giornaliere e un bestiario.</span></li><li><span lang="fr">Tu y repars de zéro : ta partie de démo reste dans le navigateur.</span><span lang="en">You start from scratch: your demo run stays in the browser.</span><span lang="es">Empiezas de cero: tu partida de la demo se queda en el navegador.</span><span lang="pt-BR">Você começa do zero: sua partida da demo fica no navegador.</span><span lang="de">Du fängst neu an: Deine Demo-Runde bleibt im Browser.</span><span lang="it">Riparti da zero: la partita della demo resta nel browser.</span></li></ul></section></div></div>
+  <div class="infos"><div class="container"><section class="card"><h2>In the demo</h2><ul><li>The tutorial, then the mine down to floor 10.</li><li>The Slime King at the end, and there’s no way around him.</li></ul></section><section class="card"><h2>How to play</h2><ul><li>On a phone: one thumb.</li><li>On a computer: arrow keys, WASD or the mouse.</li><li>Stop moving and your hero fires on his own.</li><li>Six languages, in the settings.</li></ul></section><section class="card"><h2>In the full game</h2><ul><li>The mine never stops, and there’s a library under it.</li><li>A camp, a skill tree, daily quests and a bestiary.</li><li>You start from scratch: your demo run stays in the browser.</li></ul></section></div></div>
 
   <div class="badge"><!-- Badge fourni par PixelPicked, code tel quel : leur contrôle lit cette page -->
 <a href="https://pixelpicked.com/game/1scMDxYS9OK/delvebit" target="_blank" rel="noopener">
@@ -113,49 +114,29 @@ html { scroll-padding-top: 84px; }
 
 <footer class="site-footer">
   <div class="container">
-    <a class="logo" data-site="/" href="/"><img src="/assets/blason.svg" alt="" width="24" height="28">Au Royaume</a>
-    <nav aria-label="Au Royaume">
-      <a data-site="/" href="/"><span lang="fr">Accueil</span><span lang="en">Home</span><span lang="es">Inicio</span><span lang="pt-BR">Início</span><span lang="de">Startseite</span><span lang="it">Home</span></a>
-      <a id="bug" href="/delvebit/bug/"><span lang="fr">Signaler un bug</span><span lang="en">Report a bug</span><span lang="es">Informar de un error</span><span lang="pt-BR">Relatar um bug</span><span lang="de">Fehler melden</span><span lang="it">Segnalare un bug</span></a>
-      <a id="conf" href="/delvebit/confidentialite/"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span><span lang="es">Privacidad</span><span lang="pt-BR">Privacidade</span><span lang="de">Datenschutz</span><span lang="it">Privacy</span></a>
-      <a href="/mentions-legales/"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span><span lang="es">Aviso legal</span><span lang="pt-BR">Aviso legal</span><span lang="de">Impressum</span><span lang="it">Note legali</span></a>
+    <a class="logo" href="/"><img src="/assets/blason.svg" alt="" width="24" height="28">Au Royaume</a>
+    <nav aria-label="Footer links">
+      <a href="/">Home</a>
+      <a href="/delvebit/confidentialite/#en">Privacy</a>
+      <a href="/mentions-legales/">Legal notice</a>
     </nav>
     <div class="social" role="list" aria-label="Social media"><a href="https://www.tiktok.com/@auroyaume_studio" target="_blank" rel="noopener me" aria-label="Au Royaume on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3a7 7 0 0 1-4-1.3v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3h3Z" fill="#25F4EE" transform="translate(-.8 -.6)"/><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3a7 7 0 0 1-4-1.3v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3h3Z" fill="#FE2C55" transform="translate(.8 .6)"/><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3a7 7 0 0 1-4-1.3v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3h3Z" fill="#fff"/></svg></a><a href="https://www.instagram.com/auroyaume_studio/" target="_blank" rel="noopener me" aria-label="Au Royaume on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ar-ig)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r=".95" fill="#fff"/></svg></a><a href="https://www.youtube.com/@auroyaume_studio" target="_blank" rel="noopener me" aria-label="Au Royaume on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.7 4.7 12 4.7 12 4.7s-6.7 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8Z" fill="#FF0000"/><path d="M9.8 15.3V8.7l5.7 3.3Z" fill="#fff"/></svg></a></div>
     <span>© 2026 Au Royaume</span>
   </div>
 </footer>
 <script>
-(function () {
-  var titres = {"fr": "Joue à la démo — Delvebit", "en": "Play the demo — Delvebit", "es": "Juega a la demo — Delvebit", "pt": "Jogue a demo — Delvebit", "de": "Demo spielen — Delvebit", "it": "Gioca alla demo — Delvebit"}, $ = function (s) { return document.querySelectorAll(s); };
-  var m = document.querySelector(".lang-menu"), s = m.querySelector("summary");
-  // Tout ce qui dépend de la langue ; le menu change la page sur place
-  function appliquer(l) {
-    document.documentElement.lang = l === "pt" ? "pt-BR" : l;
-    document.title = titres[l];
-    $("img[data-alt-" + l + "]").forEach(function (i) { i.alt = i.getAttribute("data-alt-" + l); });
-    var prefixe = { fr: "/fr", en: "", es: "/es", pt: "/pt-br", de: "/de", it: "/it" }[l];
-    $("a[data-site]").forEach(function (a) { a.href = prefixe + a.getAttribute("data-site"); });
-    document.getElementById("bug").href = "/delvebit/bug/?lang=" + l;
-    document.getElementById("conf").href = "/delvebit/confidentialite/" + (l === "fr" ? "" : "#en");
-    document.getElementById("code").textContent = l.toUpperCase();
-    s.setAttribute("aria-label", s.getAttribute("data-aria-" + l));
-    $("[data-lang]").forEach(function (a) { if (a.dataset.lang === l) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-  }
-  appliquer(window.LG || "en");
-  $("[data-lang]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault(); m.open = false; appliquer(a.dataset.lang);
-      try { localStorage.setItem("ar_lang", a.dataset.lang); } catch (x) {}
-      try { history.replaceState(null, "", "?lang=" + a.dataset.lang); } catch (x) {}
-    });
-  });
-  document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
-  // Sur Android, ouvrir directement l'appli Play Store (même astuce que la fiche du jeu)
-  if (/Android/i.test(navigator.userAgent)) $("a.gp").forEach(function (a) {
-    var q = "id=com.auroyaume.delvebit&utm_source=site&utm_campaign=demo_page";
-    a.href = "intent://details?" + q + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?" + q) + ";end";
-  });
-})();
+// Sur Android, ouvrir directement l'appli Play Store
+if (/Android/i.test(navigator.userAgent)) document.querySelectorAll('a.gp').forEach(function (a) {
+  var q = 'id=com.auroyaume.delvebit&utm_source=site&utm_campaign=demo_page';
+  a.href = 'intent://details?' + q + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?' + q) + ';end';
+});
+</script>
+<script>
+document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
+  try{localStorage.setItem('ar_lang',a.dataset.lang)}catch(e){}
+});});
+document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');
+  if(d&&d.open&&!d.contains(e.target))d.open=false;});
 </script>
 </body>
 </html>

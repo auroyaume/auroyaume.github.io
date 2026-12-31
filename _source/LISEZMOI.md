@@ -65,3 +65,8 @@ Les pages françaises envoient automatiquement le visiteur vers la langue de son
 ## Anglais à la racine (19/11)
 
 La racine (`/`, `/holehop/`) est en anglais, le français est dans `/fr/`. Les visiteurs sont toujours envoyés vers la langue de leur téléphone (ou celle choisie dans le menu) ; une langue inconnue reste en anglais. Les anciennes adresses `/en/` et `/en/holehop/` sont de simples redirections vers la racine, écrites par `generer.py`. `confidentialite/`, `mentions-legales/` et `holehop/bug/` ne changent pas.
+
+## Référencement (31/12/2026)
+- Titres et descriptions pour Google : clés `*_page_title` et `*_desc` de `textes.csv`.
+- `sitemap.xml`, `robots.txt` et les données « jeu vidéo » (fonction `donnees`) sont écrits par `generer.py`. Pour un nouveau jeu : l'ajouter dans `PAGES` et dans `donnees`, puis `{{ld_<jeu>}}` avant `</head>` dans son modèle.
+- La page de démo est `modele_demo.html` (une adresse par langue ; `/delvebit/demo/?lang=xx` renvoie vers la bonne). Garder le badge PixelPicked.

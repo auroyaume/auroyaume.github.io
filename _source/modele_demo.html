@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{redirect}}<title>{{demo_page_title}}</title>
+<meta name="description" content="{{demo_desc}}">
+<meta name="theme-color" content="#141c2b">
+<link rel="canonical" href="{{canonical}}">
+{{hreflang}}<meta property="og:type" content="website">
+<meta property="og:site_name" content="Au Royaume">
+<meta property="og:locale" content="{{og_locale}}">
+<meta property="og:title" content="{{demo_page_title}}">
+<meta property="og:description" content="{{demo_desc}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://auroyaumestudio.com/assets/og-delvebit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v={{css_v}}">
+<style>
+.tete { padding: 44px 0 22px; }
+.tete .container { display: grid; gap: 24px; }
+@media (min-width: 860px) { .tete .container { grid-template-columns: 1fr auto; align-items: center; } }
+.title-row { display: flex; align-items: center; gap: 18px; }
+.gameicon { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--line); flex: none; image-rendering: pixelated; }
+.tete h1 { font-size: clamp(34px, 7vw, 58px); overflow-wrap: anywhere; }
+.tete h1 small { display: block; font-size: .42em; color: var(--gold); margin-bottom: 6px; letter-spacing: .02em; }
+.tete .lead { margin-top: 14px; }
+.gp { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 14px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,.25); text-decoration: none; justify-self: start; }
+.gp:hover { color: #fff; border-color: #fff; } .gp svg { width: 26px; height: 28px; }
+.gp > span { display: grid; text-align: left; font: 500 11px/1.2 var(--body); letter-spacing: .04em; text-transform: uppercase; }
+.gp b { font: 600 20px/1.1 var(--display); text-transform: none; letter-spacing: 0; }
+
+.jeu { padding: 10px 0 34px; } .jeu .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: center; }
+.ecran { position: relative; width: 460px; max-width: 100%; height: 640px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #584422; }
+.ecran .fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; image-rendering: pixelated; }
+.ecran .voile { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: rgba(15, 21, 36, .55); }
+.lancer { display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border: 0; border-radius: 999px; background: var(--gold); color: #2a1d00; font: 600 21px/1 var(--display); text-decoration: none; }
+.lancer:hover { color: #2a1d00; filter: brightness(1.08); } .voile small { color: #fff; font-size: 14px; padding: 4px 12px; border-radius: 999px; background: rgba(15, 21, 36, .8); }
+@media (max-width: 700px), (pointer: coarse) { .ecran { height: min(64vh, 520px); max-width: min(100%, 330px); } }
+.infos { padding-bottom: 30px; } .badge { display: grid; justify-items: center; padding: 0 20px 50px; } .badge img { display: block; } .infos .container { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.infos .card { padding: 24px; } .infos h2 { font-size: 23px; margin-bottom: 14px; } .infos ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.infos li { position: relative; padding-left: 20px; } .infos li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 3px; background: var(--gold); }
+</style>
+</head>
+<body>
+{{svg_defs}}
+
+<header class="topbar">
+  <div class="container">
+    <a class="logo" href="{{p}}/"><img src="/assets/blason.svg" alt="" width="30" height="35">Au Royaume</a>
+    <div class="topbar-right">
+      <nav class="nav" aria-label="{{nav_main_aria}}"><a href="{{p}}/delvebit/">Delvebit</a></nav>
+{{social_head}}
+{{lang_menu}}
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="tete"><div class="container">
+    <div>
+      <div class="title-row"><img class="gameicon" src="/delvebit/img/icone.webp" alt="" width="84" height="84"><h1><small>Delvebit</small>{{demo_h1}}</h1></div>
+      <p class="lead">{{demo_lead}}</p>
+    </div>
+    <a class="gp" href="https://play.google.com/store/apps/details?id=com.auroyaume.delvebit&amp;utm_source=site&amp;utm_campaign=demo_page"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1.2 13.4 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#00d7fe"/><path d="m17.5 8.9-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.7 1.3-2.4 0-3.1l-4.6-2.5Z" fill="#ffce00"/><path d="M13.4 13 1 24.8c.5.4 1.2.5 1.9.1l14.6-7.8-4.1-4.1Z" fill="#ff3a44"/><path d="M13.4 13 17.5 8.9 2.9 1.1C2.2.7 1.5.8 1 1.2L13.4 13Z" fill="#00f076"/></svg><span><i style="font-style:normal">{{gp_small}}</i><b>Google Play</b></span></a>
+  </div></section>
+
+  <section class="jeu"><div class="container">
+    <div class="ecran" id="ecran"><img class="fond" src="/delvebit/img/capture-05.webp" alt="" width="540" height="960">
+      <div class="voile"><a class="lancer" href="https://au-royaume.itch.io/delvebit" target="_blank" rel="noopener">{{demo_jouer}}</a><small>{{demo_ou}}</small></div></div>
+  </div></section>
+
+  <div class="infos"><div class="container"><section class="card"><h2>{{demo_t1}}</h2><ul><li>{{demo_t2}}</li><li>{{demo_t3}}</li></ul></section><section class="card"><h2>{{demo_t4}}</h2><ul><li>{{demo_t5}}</li><li>{{demo_t6}}</li><li>{{demo_t7}}</li><li>{{demo_t8}}</li></ul></section><section class="card"><h2>{{demo_t9}}</h2><ul><li>{{demo_t10}}</li><li>{{demo_t11}}</li><li>{{demo_t12}}</li></ul></section></div></div>
+
+  <div class="badge"><!-- Badge fourni par PixelPicked, code tel quel : leur contrôle lit cette page -->
+<a href="https://pixelpicked.com/game/1scMDxYS9OK/delvebit" target="_blank" rel="noopener">
+<img src="https://api.pixelpicked.com/api/badges/1scMDxYS9OK/live.png?theme=dark"
+    width="250" height="54" alt="Approved on PixelPicked" />
+</a></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="logo" href="{{p}}/"><img src="/assets/blason.svg" alt="" width="24" height="28">Au Royaume</a>
+    <nav aria-label="{{nav_foot_aria}}">
+      <a href="{{p}}/">{{nav_accueil}}</a>
+      <a href="{{dv_conf_href}}">{{foot_conf}}</a>
+      <a href="/mentions-legales/">{{foot_mentions}}</a>
+    </nav>
+{{social_foot}}
+    <span>© 2026 Au Royaume</span>
+  </div>
+</footer>
+<script>
+// Sur Android, ouvrir directement l'appli Play Store
+if (/Android/i.test(navigator.userAgent)) document.querySelectorAll('a.gp').forEach(function (a) {
+  var q = 'id=com.auroyaume.delvebit&utm_source=site&utm_campaign=demo_page';
+  a.href = 'intent://details?' + q + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?' + q) + ';end';
+});
+</script>
+{{lang_script}}
+</body>
+</html>
